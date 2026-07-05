@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel Uploader</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <main>
+    <section class="app-shell" aria-label="Excel uploader">
+      <header class="toolbar">
+        <h1>Excel Uploader</h1>
+        <div class="summary" aria-live="polite">
+          <span class="badge" id="fileName">No file selected</span>
+          <span class="badge" id="sheetCount">0 sheets</span>
+          <span class="badge" id="rowCount">0 rows</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <aside class="upload-panel">
+          <label class="drop-zone" id="dropZone">
+            <input id="excelInput" type="file" accept=".xlsx,.xls,.csv" />
+            <span>
+              <span class="upload-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="M17 8l-5-5-5 5" />
+                  <path d="M12 3v12" />
+                </svg>
+              </span>
+              <span class="upload-title">Drop an Excel file here</span>
+              <span class="upload-help">or click to choose a .xlsx, .xls, or .csv file</span>
+            </span>
+          </label>
+
+          <div class="status" id="status">Waiting for a spreadsheet.</div>
+
+          <div class="sheet-list" aria-label="Workbook sheets">
+            <p class="section-label">Sheets</p>
+            <div class="sheet-buttons" id="sheetButtons"></div>
+          </div>
+        </aside>
+
+        <section class="preview-panel">
+          <div class="preview-header">
+            <h2 class="preview-title" id="previewTitle">Preview</h2>
+            <button class="download-button" id="downloadCsv" type="button">Download CSV</button>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <p>Select a spreadsheet to preview its first rows.</p>
+          </div>
+
+          <div class="table-wrap" id="tableWrap" tabindex="0" aria-label="Spreadsheet preview">
+            <table id="previewTable"></table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
